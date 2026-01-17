@@ -1,0 +1,27 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+
+- task: TerraformInstaller@1
+  inputs:
+    terraformVersion: '1.5.7'
+
+- script: |
+    terraform init
+  workingDirectory: terraform
+  displayName: 'Terraform Init'
+
+- script: |
+    terraform validate
+  workingDirectory: terraform
+  displayName: 'Terraform Validate'
+
+- script: |
+    terraform plan
+  workingDirectory: terraform
+  displayName: 'Terraform Plan'
